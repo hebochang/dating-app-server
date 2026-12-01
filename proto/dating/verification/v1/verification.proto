@@ -1,0 +1,46 @@
+syntax = "proto3";
+
+package dating.verification.v1;
+
+option go_package = "github.com/99xiangqin/dating-app-server/gen/dating/verification/v1;verificationv1";
+
+import "google/protobuf/timestamp.proto";
+
+service VerificationService {
+  rpc StartVerification(StartVerificationRequest) returns (Verification);
+  rpc GetVerification(GetVerificationRequest) returns (Verification);
+}
+
+enum VerificationKind {
+  VERIFICATION_KIND_UNSPECIFIED = 0;
+  VERIFICATION_KIND_IDENTITY = 1;
+  VERIFICATION_KIND_EDUCATION = 2;
+}
+
+enum VerificationState {
+  VERIFICATION_STATE_UNSPECIFIED = 0;
+  VERIFICATION_STATE_PENDING = 1;
+  VERIFICATION_STATE_APPROVED = 2;
+  VERIFICATION_STATE_REJECTED = 3;
+  VERIFICATION_STATE_EXPIRED = 4;
+}
+
+message StartVerificationRequest {
+  VerificationKind kind = 1;
+  // Reference to separately access-controlled consent and provider input records.
+  string consent_reference = 2;
+  string input_reference = 3;
+  string idempotency_key = 4;
+}
+
+message GetVerificationRequest {
+  string verification_id = 1;
+}
+
+message Verification {
+  string verification_id = 1;
+  VerificationKind kind = 2;
+  VerificationState state = 3;
+  string provider_flow_url = 4;
+  google.protobuf.Timestamp updated_at = 5;
+}

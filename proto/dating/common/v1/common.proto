@@ -1,0 +1,51 @@
+syntax = "proto3";
+
+package dating.common.v1;
+
+option go_package = "github.com/99xiangqin/dating-app-server/gen/dating/common/v1;commonv1";
+
+import "google/protobuf/timestamp.proto";
+
+// Public display fields. Legal identity information belongs to verification storage.
+message PublicProfile {
+  string user_id = 1;
+  string display_name = 2;
+  uint32 age = 3;
+  string city = 4;
+  string occupation = 5;
+  string bio = 6;
+  repeated string interests = 7;
+  string avatar_object_key = 8;
+}
+
+message ImageContent {
+  string object_key = 1;
+  uint32 width = 2;
+  uint32 height = 3;
+}
+
+message MessageContent {
+  oneof content {
+    string text = 1;
+    ImageContent image = 2;
+  }
+}
+
+message ChatMessage {
+  string message_id = 1;
+  string conversation_id = 2;
+  string sender_user_id = 3;
+  string client_message_id = 4;
+  // The committed sequence within a conversation; ProtoJSON represents uint64 as a string.
+  uint64 sequence = 5;
+  MessageContent content = 6;
+  google.protobuf.Timestamp accepted_at = 7;
+}
+
+message ConversationSummary {
+  string conversation_id = 1;
+  PublicProfile peer = 2;
+  ChatMessage latest_message = 3;
+  uint64 read_sequence = 4;
+  uint64 latest_sequence = 5;
+}

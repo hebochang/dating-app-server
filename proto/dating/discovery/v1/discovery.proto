@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+package dating.discovery.v1;
+
+option go_package = "github.com/99xiangqin/dating-app-server/gen/dating/discovery/v1;discoveryv1";
+
+import "dating/common/v1/common.proto";
+
+service DiscoveryService {
+  rpc ListCandidates(ListCandidatesRequest) returns (ListCandidatesResponse);
+}
+
+message ListCandidatesRequest {
+  string cursor = 1;
+  uint32 limit = 2;
+  string city = 3;
+  uint32 minimum_age = 4;
+  uint32 maximum_age = 5;
+}
+
+message ListCandidatesResponse {
+  repeated dating.common.v1.PublicProfile candidates = 1;
+  string next_cursor = 2;
+}

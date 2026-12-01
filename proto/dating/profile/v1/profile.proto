@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+package dating.profile.v1;
+
+option go_package = "github.com/99xiangqin/dating-app-server/gen/dating/profile/v1;profilev1";
+
+import "dating/common/v1/common.proto";
+
+service ProfileService {
+  rpc GetProfile(GetProfileRequest) returns (GetProfileResponse);
+  rpc UpdateProfile(UpdateProfileRequest) returns (GetProfileResponse);
+}
+
+message GetProfileRequest {
+  string user_id = 1;
+}
+
+message GetProfileResponse {
+  dating.common.v1.PublicProfile profile = 1;
+  uint64 version = 2;
+}
+
+message UpdateProfileRequest {
+  // The actor is taken from authenticated RPC metadata, never from profile.user_id.
+  dating.common.v1.PublicProfile profile = 1;
+  uint64 expected_version = 2;
+  string idempotency_key = 3;
+}

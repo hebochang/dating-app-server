@@ -1,0 +1,45 @@
+syntax = "proto3";
+
+package dating.inbox.v1;
+
+option go_package = "github.com/99xiangqin/dating-app-server/gen/dating/inbox/v1;inboxv1";
+
+import "dating/common/v1/common.proto";
+
+service InboxService {
+  rpc ListConversations(ListConversationsRequest) returns (ListConversationsResponse);
+  rpc GetMessages(GetMessagesRequest) returns (GetMessagesResponse);
+  rpc MarkRead(MarkReadRequest) returns (MarkReadResponse);
+}
+
+message ListConversationsRequest {
+  string cursor = 1;
+  uint32 limit = 2;
+}
+
+message ListConversationsResponse {
+  repeated dating.common.v1.ConversationSummary conversations = 1;
+  string next_cursor = 2;
+}
+
+message GetMessagesRequest {
+  string conversation_id = 1;
+  uint64 after_sequence = 2;
+  uint32 limit = 3;
+}
+
+message GetMessagesResponse {
+  repeated dating.common.v1.ChatMessage messages = 1;
+  uint64 high_watermark = 2;
+  bool has_more = 3;
+}
+
+message MarkReadRequest {
+  string conversation_id = 1;
+  uint64 read_sequence = 2;
+  string idempotency_key = 3;
+}
+
+message MarkReadResponse {
+  uint64 read_sequence = 1;
+}

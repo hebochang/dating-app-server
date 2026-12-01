@@ -1,0 +1,66 @@
+syntax = "proto3";
+
+package dating.interaction.v1;
+
+option go_package = "github.com/99xiangqin/dating-app-server/gen/dating/interaction/v1;interactionv1";
+
+import "dating/common/v1/common.proto";
+import "google/protobuf/timestamp.proto";
+
+service InteractionService {
+  rpc Like(LikeRequest) returns (LikeResponse);
+  rpc ListMatches(ListMatchesRequest) returns (ListMatchesResponse);
+  rpc Block(BlockRequest) returns (BlockResponse);
+  rpc SendMessage(SendMessageRequest) returns (SendMessageResponse);
+}
+
+message LikeRequest {
+  string target_user_id = 1;
+  string idempotency_key = 2;
+}
+
+message LikeResponse {
+  bool matched = 1;
+  string conversation_id = 2;
+}
+
+message ListMatchesRequest {
+  string cursor = 1;
+  uint32 limit = 2;
+}
+
+message Match {
+  string match_id = 1;
+  dating.common.v1.PublicProfile peer = 2;
+  // Empty until a conversation has been created for this match.
+  string conversation_id = 3;
+  google.protobuf.Timestamp matched_at = 4;
+}
+
+message ListMatchesResponse {
+  repeated Match matches = 1;
+  string next_cursor = 2;
+}
+
+message BlockRequest {
+  string target_user_id = 1;
+  bool blocked = 2;
+  string idempotency_key = 3;
+}
+
+message BlockResponse {
+  bool blocked = 1;
+}
+
+message SendMessageRequest {
+  string conversation_id = 1;
+  // Stable across retries, scoped to the authenticated sender and conversation.
+  string client_message_id = 2;
+  dating.common.v1.MessageContent content = 3;
+  string idempotency_key = 4;
+}
+
+message SendMessageResponse {
+  // A future implementation returns this only after durable commit.
+  dating.common.v1.ChatMessage accepted_message = 1;
+}

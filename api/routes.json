@@ -1,0 +1,22 @@
+[
+  {"method":"POST","path":"/v1/account/send-code","domain":"account","rpcMethod":"/dating.account.v1.AccountService/SendCode","public":true,"idempotency":true},
+  {"method":"POST","path":"/v1/account/login","domain":"account","rpcMethod":"/dating.account.v1.AccountService/Login","public":true,"idempotency":true},
+  {"method":"POST","path":"/v1/account/refresh","domain":"account","rpcMethod":"/dating.account.v1.AccountService/RefreshSession","public":true,"idempotency":true},
+  {"method":"POST","path":"/v1/profile/get","domain":"profile","rpcMethod":"/dating.profile.v1.ProfileService/GetProfile"},
+  {"method":"POST","path":"/v1/profile/update","domain":"profile","rpcMethod":"/dating.profile.v1.ProfileService/UpdateProfile","idempotency":true},
+  {"method":"POST","path":"/v1/discovery/candidates","domain":"discovery","rpcMethod":"/dating.discovery.v1.DiscoveryService/ListCandidates"},
+  {"method":"POST","path":"/v1/interaction/like","domain":"interaction","rpcMethod":"/dating.interaction.v1.InteractionService/Like","idempotency":true},
+  {"method":"POST","path":"/v1/interaction/matches","domain":"interaction","rpcMethod":"/dating.interaction.v1.InteractionService/ListMatches"},
+  {"method":"POST","path":"/v1/interaction/block","domain":"interaction","rpcMethod":"/dating.interaction.v1.InteractionService/Block","idempotency":true},
+  {"method":"POST","path":"/v1/messages/send","domain":"interaction","rpcMethod":"/dating.interaction.v1.InteractionService/SendMessage","idempotency":true},
+  {"method":"POST","path":"/v1/inbox/conversations","domain":"inbox","rpcMethod":"/dating.inbox.v1.InboxService/ListConversations"},
+  {"method":"POST","path":"/v1/inbox/messages","domain":"inbox","rpcMethod":"/dating.inbox.v1.InboxService/GetMessages"},
+  {"method":"POST","path":"/v1/inbox/read","domain":"inbox","rpcMethod":"/dating.inbox.v1.InboxService/MarkRead","idempotency":true},
+  {"method":"POST","path":"/v1/game/create","domain":"game","rpcMethod":"/dating.game.v1.GameService/CreateRoom","idempotency":true},
+  {"method":"POST","path":"/v1/game/answer","domain":"game","rpcMethod":"/dating.game.v1.GameService/SubmitAnswer","idempotency":true},
+  {"method":"POST","path":"/v1/game/get","domain":"game","rpcMethod":"/dating.game.v1.GameService/GetRoom"},
+  {"method":"POST","path":"/v1/verification/start","domain":"verification","rpcMethod":"/dating.verification.v1.VerificationService/StartVerification","idempotency":true},
+  {"method":"POST","path":"/v1/verification/get","domain":"verification","rpcMethod":"/dating.verification.v1.VerificationService/GetVerification"},
+  {"method":"POST","path":"/v1/moderation/report","domain":"moderation","rpcMethod":"/dating.moderation.v1.ModerationService/SubmitReport","idempotency":true},
+  {"method":"POST","path":"/v1/admin/moderation/review","domain":"moderation","rpcMethod":"/dating.moderation.v1.ModerationService/Review","admin":true,"idempotency":true}
+]

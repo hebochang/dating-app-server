@@ -1,0 +1,44 @@
+syntax = "proto3";
+
+package dating.account.v1;
+
+option go_package = "github.com/99xiangqin/dating-app-server/gen/dating/account/v1;accountv1";
+
+import "google/protobuf/timestamp.proto";
+
+service AccountService {
+  rpc SendCode(SendCodeRequest) returns (SendCodeResponse);
+  rpc Login(LoginRequest) returns (LoginResponse);
+  rpc RefreshSession(RefreshSessionRequest) returns (LoginResponse);
+}
+
+message SendCodeRequest {
+  // Phone numbers and verification codes must be redacted from application logs.
+  string phone_number = 1;
+  string idempotency_key = 2;
+}
+
+message SendCodeResponse {
+  string challenge_id = 1;
+  google.protobuf.Timestamp expires_at = 2;
+}
+
+message LoginRequest {
+  string challenge_id = 1;
+  string code = 2;
+  string device_id = 3;
+  string idempotency_key = 4;
+}
+
+message RefreshSessionRequest {
+  string refresh_token = 1;
+  string device_id = 2;
+  string idempotency_key = 3;
+}
+
+message LoginResponse {
+  string user_id = 1;
+  string access_token = 2;
+  string refresh_token = 3;
+  google.protobuf.Timestamp expires_at = 4;
+}

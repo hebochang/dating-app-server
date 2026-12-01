@@ -1,0 +1,2281 @@
+{
+  "components": {
+    "schemas": {
+      "dating.account.v1.LoginRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "challengeId": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "deviceId": {
+            "type": "string"
+          },
+          "idempotencyKey": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "dating.account.v1.LoginResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "accessToken": {
+            "type": "string"
+          },
+          "expiresAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "refreshToken": {
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "dating.account.v1.RefreshSessionRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "deviceId": {
+            "type": "string"
+          },
+          "idempotencyKey": {
+            "type": "string"
+          },
+          "refreshToken": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "dating.account.v1.SendCodeRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "idempotencyKey": {
+            "type": "string"
+          },
+          "phoneNumber": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "dating.account.v1.SendCodeResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "challengeId": {
+            "type": "string"
+          },
+          "expiresAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "dating.common.v1.ChatMessage": {
+        "additionalProperties": false,
+        "properties": {
+          "acceptedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "clientMessageId": {
+            "type": "string"
+          },
+          "content": {
+            "$ref": "#/components/schemas/dating.common.v1.MessageContent"
+          },
+          "conversationId": {
+            "type": "string"
+          },
+          "messageId": {
+            "type": "string"
+          },
+          "senderUserId": {
+            "type": "string"
+          },
+          "sequence": {
+            "description": "Unsigned 64-bit integer encoded as decimal text by ProtoJSON.",
+            "pattern": "^[0-9]+$",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "dating.common.v1.ConversationSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "conversationId": {
+            "type": "string"
+          },
+          "latestMessage": {
+            "$ref": "#/components/schemas/dating.common.v1.ChatMessage"
+          },
+          "latestSequence": {
+            "description": "Unsigned 64-bit integer encoded as decimal text by ProtoJSON.",
+            "pattern": "^[0-9]+$",
+            "type": "string"
+          },
+          "peer": {
+            "$ref": "#/components/schemas/dating.common.v1.PublicProfile"
+          },
+          "readSequence": {
+            "description": "Unsigned 64-bit integer encoded as decimal text by ProtoJSON.",
+            "pattern": "^[0-9]+$",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "dating.common.v1.ImageContent": {
+        "additionalProperties": false,
+        "properties": {
+          "height": {
+            "maximum": 4294967295,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "objectKey": {
+            "type": "string"
+          },
+          "width": {
+            "maximum": 4294967295,
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "dating.common.v1.MessageContent": {
+        "additionalProperties": false,
+        "properties": {
+          "image": {
+            "$ref": "#/components/schemas/dating.common.v1.ImageContent"
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "dating.common.v1.PublicProfile": {
+        "additionalProperties": false,
+        "properties": {
+          "age": {
+            "maximum": 4294967295,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "avatarObjectKey": {
+            "type": "string"
+          },
+          "bio": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "interests": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "occupation": {
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "dating.discovery.v1.ListCandidatesRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "city": {
+            "type": "string"
+          },
+          "cursor": {
+            "type": "string"
+          },
+          "limit": {
+            "maximum": 4294967295,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maximumAge": {
+            "maximum": 4294967295,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "minimumAge": {
+            "maximum": 4294967295,
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "dating.discovery.v1.ListCandidatesResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "candidates": {
+            "items": {
+              "$ref": "#/components/schemas/dating.common.v1.PublicProfile"
+            },
+            "type": "array"
+          },
+          "nextCursor": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "dating.game.v1.Choice": {
+        "additionalProperties": false,
+        "properties": {
+          "choiceId": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "dating.game.v1.CreateRoomRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "conversationId": {
+            "type": "string"
+          },
+          "gameKind": {
+            "type": "string"
+          },
+          "idempotencyKey": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "dating.game.v1.GetRoomRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "roomId": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "dating.game.v1.RoomView": {
+        "additionalProperties": false,
+        "properties": {
+          "choices": {
+            "items": {
+              "$ref": "#/components/schemas/dating.game.v1.Choice"
+            },
+            "type": "array"
+          },
+          "conversationId": {
+            "type": "string"
+          },
+          "deadlineAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "ownAnswerSubmitted": {
+            "type": "boolean"
+          },
+          "ownChoiceId": {
+            "type": "string"
+          },
+          "peerAnswerSubmitted": {
+            "type": "boolean"
+          },
+          "phase": {
+            "enum": [
+              "ROOM_PHASE_UNSPECIFIED",
+              "ROOM_PHASE_INVITED",
+              "ROOM_PHASE_ANSWERING",
+              "ROOM_PHASE_REVEALED",
+              "ROOM_PHASE_FINISHED",
+              "ROOM_PHASE_EXPIRED"
+            ],
+            "type": "string"
+          },
+          "question": {
+            "type": "string"
+          },
+          "questionId": {
+            "type": "string"
+          },
+          "revealedPeerChoiceId": {
+            "type": "string"
+          },
+          "roomId": {
+            "type": "string"
+          },
+          "version": {
+            "description": "Unsigned 64-bit integer encoded as decimal text by ProtoJSON.",
+            "pattern": "^[0-9]+$",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "dating.game.v1.SubmitAnswerRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "actionId": {
+            "type": "string"
+          },
+          "choiceId": {
+            "type": "string"
+          },
+          "expectedVersion": {
+            "description": "Unsigned 64-bit integer encoded as decimal text by ProtoJSON.",
+            "pattern": "^[0-9]+$",
+            "type": "string"
+          },
+          "idempotencyKey": {
+            "type": "string"
+          },
+          "questionId": {
+            "type": "string"
+          },
+          "roomId": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "dating.inbox.v1.GetMessagesRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "afterSequence": {
+            "description": "Unsigned 64-bit integer encoded as decimal text by ProtoJSON.",
+            "pattern": "^[0-9]+$",
+            "type": "string"
+          },
+          "conversationId": {
+            "type": "string"
+          },
+          "limit": {
+            "maximum": 4294967295,
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "dating.inbox.v1.GetMessagesResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "hasMore": {
+            "type": "boolean"
+          },
+          "highWatermark": {
+            "description": "Unsigned 64-bit integer encoded as decimal text by ProtoJSON.",
+            "pattern": "^[0-9]+$",
+            "type": "string"
+          },
+          "messages": {
+            "items": {
+              "$ref": "#/components/schemas/dating.common.v1.ChatMessage"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "dating.inbox.v1.ListConversationsRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "cursor": {
+            "type": "string"
+          },
+          "limit": {
+            "maximum": 4294967295,
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "dating.inbox.v1.ListConversationsResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "conversations": {
+            "items": {
+              "$ref": "#/components/schemas/dating.common.v1.ConversationSummary"
+            },
+            "type": "array"
+          },
+          "nextCursor": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "dating.inbox.v1.MarkReadRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "conversationId": {
+            "type": "string"
+          },
+          "idempotencyKey": {
+            "type": "string"
+          },
+          "readSequence": {
+            "description": "Unsigned 64-bit integer encoded as decimal text by ProtoJSON.",
+            "pattern": "^[0-9]+$",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "dating.inbox.v1.MarkReadResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "readSequence": {
+            "description": "Unsigned 64-bit integer encoded as decimal text by ProtoJSON.",
+            "pattern": "^[0-9]+$",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "dating.interaction.v1.BlockRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "blocked": {
+            "type": "boolean"
+          },
+          "idempotencyKey": {
+            "type": "string"
+          },
+          "targetUserId": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "dating.interaction.v1.BlockResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "blocked": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "dating.interaction.v1.LikeRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "idempotencyKey": {
+            "type": "string"
+          },
+          "targetUserId": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "dating.interaction.v1.LikeResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "conversationId": {
+            "type": "string"
+          },
+          "matched": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "dating.interaction.v1.ListMatchesRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "cursor": {
+            "type": "string"
+          },
+          "limit": {
+            "maximum": 4294967295,
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "dating.interaction.v1.ListMatchesResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "matches": {
+            "items": {
+              "$ref": "#/components/schemas/dating.interaction.v1.Match"
+            },
+            "type": "array"
+          },
+          "nextCursor": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "dating.interaction.v1.Match": {
+        "additionalProperties": false,
+        "properties": {
+          "conversationId": {
+            "type": "string"
+          },
+          "matchId": {
+            "type": "string"
+          },
+          "matchedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "peer": {
+            "$ref": "#/components/schemas/dating.common.v1.PublicProfile"
+          }
+        },
+        "type": "object"
+      },
+      "dating.interaction.v1.SendMessageRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "clientMessageId": {
+            "type": "string"
+          },
+          "content": {
+            "$ref": "#/components/schemas/dating.common.v1.MessageContent"
+          },
+          "conversationId": {
+            "type": "string"
+          },
+          "idempotencyKey": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "dating.interaction.v1.SendMessageResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "acceptedMessage": {
+            "$ref": "#/components/schemas/dating.common.v1.ChatMessage"
+          }
+        },
+        "type": "object"
+      },
+      "dating.moderation.v1.ReviewRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "caseId": {
+            "type": "string"
+          },
+          "decision": {
+            "enum": [
+              "REVIEW_DECISION_UNSPECIFIED",
+              "REVIEW_DECISION_ALLOW",
+              "REVIEW_DECISION_REJECT",
+              "REVIEW_DECISION_ESCALATE"
+            ],
+            "type": "string"
+          },
+          "expectedVersion": {
+            "description": "Unsigned 64-bit integer encoded as decimal text by ProtoJSON.",
+            "pattern": "^[0-9]+$",
+            "type": "string"
+          },
+          "idempotencyKey": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "dating.moderation.v1.ReviewResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "caseId": {
+            "type": "string"
+          },
+          "version": {
+            "description": "Unsigned 64-bit integer encoded as decimal text by ProtoJSON.",
+            "pattern": "^[0-9]+$",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "dating.moderation.v1.SubmitReportRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "evidenceReferences": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "idempotencyKey": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "targetUserId": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "dating.moderation.v1.SubmitReportResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "caseId": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "dating.profile.v1.GetProfileRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "userId": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "dating.profile.v1.GetProfileResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "profile": {
+            "$ref": "#/components/schemas/dating.common.v1.PublicProfile"
+          },
+          "version": {
+            "description": "Unsigned 64-bit integer encoded as decimal text by ProtoJSON.",
+            "pattern": "^[0-9]+$",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "dating.profile.v1.UpdateProfileRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "expectedVersion": {
+            "description": "Unsigned 64-bit integer encoded as decimal text by ProtoJSON.",
+            "pattern": "^[0-9]+$",
+            "type": "string"
+          },
+          "idempotencyKey": {
+            "type": "string"
+          },
+          "profile": {
+            "$ref": "#/components/schemas/dating.common.v1.PublicProfile"
+          }
+        },
+        "type": "object"
+      },
+      "dating.verification.v1.GetVerificationRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "verificationId": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "dating.verification.v1.StartVerificationRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "consentReference": {
+            "type": "string"
+          },
+          "idempotencyKey": {
+            "type": "string"
+          },
+          "inputReference": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "VERIFICATION_KIND_UNSPECIFIED",
+              "VERIFICATION_KIND_IDENTITY",
+              "VERIFICATION_KIND_EDUCATION"
+            ],
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "dating.verification.v1.Verification": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "enum": [
+              "VERIFICATION_KIND_UNSPECIFIED",
+              "VERIFICATION_KIND_IDENTITY",
+              "VERIFICATION_KIND_EDUCATION"
+            ],
+            "type": "string"
+          },
+          "providerFlowUrl": {
+            "type": "string"
+          },
+          "state": {
+            "enum": [
+              "VERIFICATION_STATE_UNSPECIFIED",
+              "VERIFICATION_STATE_PENDING",
+              "VERIFICATION_STATE_APPROVED",
+              "VERIFICATION_STATE_REJECTED",
+              "VERIFICATION_STATE_EXPIRED"
+            ],
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "verificationId": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "bearerAuth": {
+        "bearerFormat": "JWT",
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  },
+  "info": {
+    "description": "Infrastructure scaffold. Business RPC handlers return Unimplemented (HTTP 501). Requests and successful responses use protobuf JSON. Identity is derived from the verified bearer token. Admin endpoints are served by admin-api.",
+    "title": "99相亲服务端 API",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/v1/account/login": {
+      "post": {
+        "operationId": "accountLogin",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Request-ID",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/dating.account.v1.LoginRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dating.account.v1.LoginResponse"
+                }
+              }
+            },
+            "description": "Implemented operation response"
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Insufficient permissions"
+          },
+          "413": {
+            "description": "Request too large"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "501": {
+            "description": "Business operation is intentionally unimplemented"
+          },
+          "503": {
+            "description": "Required service unavailable"
+          }
+        },
+        "security": [],
+        "summary": "Login",
+        "tags": [
+          "account"
+        ],
+        "x-admin-only": false,
+        "x-grpc-method": "/dating.account.v1.AccountService/Login"
+      }
+    },
+    "/v1/account/refresh": {
+      "post": {
+        "operationId": "accountRefreshSession",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Request-ID",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/dating.account.v1.RefreshSessionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dating.account.v1.LoginResponse"
+                }
+              }
+            },
+            "description": "Implemented operation response"
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Insufficient permissions"
+          },
+          "413": {
+            "description": "Request too large"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "501": {
+            "description": "Business operation is intentionally unimplemented"
+          },
+          "503": {
+            "description": "Required service unavailable"
+          }
+        },
+        "security": [],
+        "summary": "RefreshSession",
+        "tags": [
+          "account"
+        ],
+        "x-admin-only": false,
+        "x-grpc-method": "/dating.account.v1.AccountService/RefreshSession"
+      }
+    },
+    "/v1/account/send-code": {
+      "post": {
+        "operationId": "accountSendCode",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Request-ID",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/dating.account.v1.SendCodeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dating.account.v1.SendCodeResponse"
+                }
+              }
+            },
+            "description": "Implemented operation response"
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Insufficient permissions"
+          },
+          "413": {
+            "description": "Request too large"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "501": {
+            "description": "Business operation is intentionally unimplemented"
+          },
+          "503": {
+            "description": "Required service unavailable"
+          }
+        },
+        "security": [],
+        "summary": "SendCode",
+        "tags": [
+          "account"
+        ],
+        "x-admin-only": false,
+        "x-grpc-method": "/dating.account.v1.AccountService/SendCode"
+      }
+    },
+    "/v1/admin/moderation/review": {
+      "post": {
+        "operationId": "moderationReview",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Request-ID",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/dating.moderation.v1.ReviewRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dating.moderation.v1.ReviewResponse"
+                }
+              }
+            },
+            "description": "Implemented operation response"
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Insufficient permissions"
+          },
+          "413": {
+            "description": "Request too large"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "501": {
+            "description": "Business operation is intentionally unimplemented"
+          },
+          "503": {
+            "description": "Required service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Review",
+        "tags": [
+          "moderation"
+        ],
+        "x-admin-only": true,
+        "x-grpc-method": "/dating.moderation.v1.ModerationService/Review"
+      }
+    },
+    "/v1/discovery/candidates": {
+      "post": {
+        "operationId": "discoveryListCandidates",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Request-ID",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/dating.discovery.v1.ListCandidatesRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dating.discovery.v1.ListCandidatesResponse"
+                }
+              }
+            },
+            "description": "Implemented operation response"
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Insufficient permissions"
+          },
+          "413": {
+            "description": "Request too large"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "501": {
+            "description": "Business operation is intentionally unimplemented"
+          },
+          "503": {
+            "description": "Required service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "ListCandidates",
+        "tags": [
+          "discovery"
+        ],
+        "x-admin-only": false,
+        "x-grpc-method": "/dating.discovery.v1.DiscoveryService/ListCandidates"
+      }
+    },
+    "/v1/game/answer": {
+      "post": {
+        "operationId": "gameSubmitAnswer",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Request-ID",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/dating.game.v1.SubmitAnswerRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dating.game.v1.RoomView"
+                }
+              }
+            },
+            "description": "Implemented operation response"
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Insufficient permissions"
+          },
+          "413": {
+            "description": "Request too large"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "501": {
+            "description": "Business operation is intentionally unimplemented"
+          },
+          "503": {
+            "description": "Required service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "SubmitAnswer",
+        "tags": [
+          "game"
+        ],
+        "x-admin-only": false,
+        "x-grpc-method": "/dating.game.v1.GameService/SubmitAnswer"
+      }
+    },
+    "/v1/game/create": {
+      "post": {
+        "operationId": "gameCreateRoom",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Request-ID",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/dating.game.v1.CreateRoomRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dating.game.v1.RoomView"
+                }
+              }
+            },
+            "description": "Implemented operation response"
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Insufficient permissions"
+          },
+          "413": {
+            "description": "Request too large"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "501": {
+            "description": "Business operation is intentionally unimplemented"
+          },
+          "503": {
+            "description": "Required service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "CreateRoom",
+        "tags": [
+          "game"
+        ],
+        "x-admin-only": false,
+        "x-grpc-method": "/dating.game.v1.GameService/CreateRoom"
+      }
+    },
+    "/v1/game/get": {
+      "post": {
+        "operationId": "gameGetRoom",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Request-ID",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/dating.game.v1.GetRoomRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dating.game.v1.RoomView"
+                }
+              }
+            },
+            "description": "Implemented operation response"
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Insufficient permissions"
+          },
+          "413": {
+            "description": "Request too large"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "501": {
+            "description": "Business operation is intentionally unimplemented"
+          },
+          "503": {
+            "description": "Required service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "GetRoom",
+        "tags": [
+          "game"
+        ],
+        "x-admin-only": false,
+        "x-grpc-method": "/dating.game.v1.GameService/GetRoom"
+      }
+    },
+    "/v1/inbox/conversations": {
+      "post": {
+        "operationId": "inboxListConversations",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Request-ID",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/dating.inbox.v1.ListConversationsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dating.inbox.v1.ListConversationsResponse"
+                }
+              }
+            },
+            "description": "Implemented operation response"
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Insufficient permissions"
+          },
+          "413": {
+            "description": "Request too large"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "501": {
+            "description": "Business operation is intentionally unimplemented"
+          },
+          "503": {
+            "description": "Required service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "ListConversations",
+        "tags": [
+          "inbox"
+        ],
+        "x-admin-only": false,
+        "x-grpc-method": "/dating.inbox.v1.InboxService/ListConversations"
+      }
+    },
+    "/v1/inbox/messages": {
+      "post": {
+        "operationId": "inboxGetMessages",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Request-ID",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/dating.inbox.v1.GetMessagesRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dating.inbox.v1.GetMessagesResponse"
+                }
+              }
+            },
+            "description": "Implemented operation response"
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Insufficient permissions"
+          },
+          "413": {
+            "description": "Request too large"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "501": {
+            "description": "Business operation is intentionally unimplemented"
+          },
+          "503": {
+            "description": "Required service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "GetMessages",
+        "tags": [
+          "inbox"
+        ],
+        "x-admin-only": false,
+        "x-grpc-method": "/dating.inbox.v1.InboxService/GetMessages"
+      }
+    },
+    "/v1/inbox/read": {
+      "post": {
+        "operationId": "inboxMarkRead",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Request-ID",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/dating.inbox.v1.MarkReadRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dating.inbox.v1.MarkReadResponse"
+                }
+              }
+            },
+            "description": "Implemented operation response"
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Insufficient permissions"
+          },
+          "413": {
+            "description": "Request too large"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "501": {
+            "description": "Business operation is intentionally unimplemented"
+          },
+          "503": {
+            "description": "Required service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "MarkRead",
+        "tags": [
+          "inbox"
+        ],
+        "x-admin-only": false,
+        "x-grpc-method": "/dating.inbox.v1.InboxService/MarkRead"
+      }
+    },
+    "/v1/interaction/block": {
+      "post": {
+        "operationId": "interactionBlock",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Request-ID",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/dating.interaction.v1.BlockRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dating.interaction.v1.BlockResponse"
+                }
+              }
+            },
+            "description": "Implemented operation response"
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Insufficient permissions"
+          },
+          "413": {
+            "description": "Request too large"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "501": {
+            "description": "Business operation is intentionally unimplemented"
+          },
+          "503": {
+            "description": "Required service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Block",
+        "tags": [
+          "interaction"
+        ],
+        "x-admin-only": false,
+        "x-grpc-method": "/dating.interaction.v1.InteractionService/Block"
+      }
+    },
+    "/v1/interaction/like": {
+      "post": {
+        "operationId": "interactionLike",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Request-ID",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/dating.interaction.v1.LikeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dating.interaction.v1.LikeResponse"
+                }
+              }
+            },
+            "description": "Implemented operation response"
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Insufficient permissions"
+          },
+          "413": {
+            "description": "Request too large"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "501": {
+            "description": "Business operation is intentionally unimplemented"
+          },
+          "503": {
+            "description": "Required service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Like",
+        "tags": [
+          "interaction"
+        ],
+        "x-admin-only": false,
+        "x-grpc-method": "/dating.interaction.v1.InteractionService/Like"
+      }
+    },
+    "/v1/interaction/matches": {
+      "post": {
+        "operationId": "interactionListMatches",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Request-ID",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/dating.interaction.v1.ListMatchesRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dating.interaction.v1.ListMatchesResponse"
+                }
+              }
+            },
+            "description": "Implemented operation response"
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Insufficient permissions"
+          },
+          "413": {
+            "description": "Request too large"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "501": {
+            "description": "Business operation is intentionally unimplemented"
+          },
+          "503": {
+            "description": "Required service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "ListMatches",
+        "tags": [
+          "interaction"
+        ],
+        "x-admin-only": false,
+        "x-grpc-method": "/dating.interaction.v1.InteractionService/ListMatches"
+      }
+    },
+    "/v1/messages/send": {
+      "post": {
+        "operationId": "interactionSendMessage",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Request-ID",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/dating.interaction.v1.SendMessageRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dating.interaction.v1.SendMessageResponse"
+                }
+              }
+            },
+            "description": "Implemented operation response"
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Insufficient permissions"
+          },
+          "413": {
+            "description": "Request too large"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "501": {
+            "description": "Business operation is intentionally unimplemented"
+          },
+          "503": {
+            "description": "Required service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "SendMessage",
+        "tags": [
+          "interaction"
+        ],
+        "x-admin-only": false,
+        "x-grpc-method": "/dating.interaction.v1.InteractionService/SendMessage"
+      }
+    },
+    "/v1/moderation/report": {
+      "post": {
+        "operationId": "moderationSubmitReport",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Request-ID",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/dating.moderation.v1.SubmitReportRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dating.moderation.v1.SubmitReportResponse"
+                }
+              }
+            },
+            "description": "Implemented operation response"
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Insufficient permissions"
+          },
+          "413": {
+            "description": "Request too large"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "501": {
+            "description": "Business operation is intentionally unimplemented"
+          },
+          "503": {
+            "description": "Required service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "SubmitReport",
+        "tags": [
+          "moderation"
+        ],
+        "x-admin-only": false,
+        "x-grpc-method": "/dating.moderation.v1.ModerationService/SubmitReport"
+      }
+    },
+    "/v1/profile/get": {
+      "post": {
+        "operationId": "profileGetProfile",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Request-ID",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/dating.profile.v1.GetProfileRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dating.profile.v1.GetProfileResponse"
+                }
+              }
+            },
+            "description": "Implemented operation response"
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Insufficient permissions"
+          },
+          "413": {
+            "description": "Request too large"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "501": {
+            "description": "Business operation is intentionally unimplemented"
+          },
+          "503": {
+            "description": "Required service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "GetProfile",
+        "tags": [
+          "profile"
+        ],
+        "x-admin-only": false,
+        "x-grpc-method": "/dating.profile.v1.ProfileService/GetProfile"
+      }
+    },
+    "/v1/profile/update": {
+      "post": {
+        "operationId": "profileUpdateProfile",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Request-ID",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/dating.profile.v1.UpdateProfileRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dating.profile.v1.GetProfileResponse"
+                }
+              }
+            },
+            "description": "Implemented operation response"
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Insufficient permissions"
+          },
+          "413": {
+            "description": "Request too large"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "501": {
+            "description": "Business operation is intentionally unimplemented"
+          },
+          "503": {
+            "description": "Required service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "UpdateProfile",
+        "tags": [
+          "profile"
+        ],
+        "x-admin-only": false,
+        "x-grpc-method": "/dating.profile.v1.ProfileService/UpdateProfile"
+      }
+    },
+    "/v1/verification/get": {
+      "post": {
+        "operationId": "verificationGetVerification",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Request-ID",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/dating.verification.v1.GetVerificationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dating.verification.v1.Verification"
+                }
+              }
+            },
+            "description": "Implemented operation response"
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Insufficient permissions"
+          },
+          "413": {
+            "description": "Request too large"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "501": {
+            "description": "Business operation is intentionally unimplemented"
+          },
+          "503": {
+            "description": "Required service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "GetVerification",
+        "tags": [
+          "verification"
+        ],
+        "x-admin-only": false,
+        "x-grpc-method": "/dating.verification.v1.VerificationService/GetVerification"
+      }
+    },
+    "/v1/verification/start": {
+      "post": {
+        "operationId": "verificationStartVerification",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Request-ID",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/dating.verification.v1.StartVerificationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dating.verification.v1.Verification"
+                }
+              }
+            },
+            "description": "Implemented operation response"
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Insufficient permissions"
+          },
+          "413": {
+            "description": "Request too large"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "501": {
+            "description": "Business operation is intentionally unimplemented"
+          },
+          "503": {
+            "description": "Required service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "StartVerification",
+        "tags": [
+          "verification"
+        ],
+        "x-admin-only": false,
+        "x-grpc-method": "/dating.verification.v1.VerificationService/StartVerification"
+      }
+    }
+  },
+  "servers": [
+    {
+      "description": "Local app-api",
+      "url": "http://localhost:8080"
+    }
+  ]
+}

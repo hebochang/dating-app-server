@@ -1,0 +1,43 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: dating-platform
+  namespace: argocd
+spec:
+  project: dating
+  source:
+    repoURL: https://git.example.com/your-organization/dating-app-server.git
+    # Replace with an immutable, reviewed commit SHA.
+    targetRevision: REPLACE_WITH_COMMIT_SHA
+    path: deploy/charts/dating-platform
+    helm:
+      valueFiles: [values.yaml]
+      parameters:
+        - name: image.repository
+          value: registry.example.com/dating/server
+        - name: image.tag
+          value: REPLACE_WITH_COMMIT_SHA
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: dating
+  syncPolicy:
+    syncOptions: [CreateNamespace=true]
+    # Initial sync is manual so SecretStore/CA/network prerequisites can be verified.
+---
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: dating
+  namespace: argocd
+spec:
+  description: 99相亲 application workloads
+  sourceRepos: [https://git.example.com/your-organization/dating-app-server.git]
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: dating
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace
+  namespaceResourceWhitelist:
+    - group: "*"
+      kind: "*"

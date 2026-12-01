@@ -1,0 +1,42 @@
+syntax = "proto3";
+
+package dating.moderation.v1;
+
+option go_package = "github.com/99xiangqin/dating-app-server/gen/dating/moderation/v1;moderationv1";
+
+service ModerationService {
+  rpc SubmitReport(SubmitReportRequest) returns (SubmitReportResponse);
+  rpc Review(ReviewRequest) returns (ReviewResponse);
+}
+
+message SubmitReportRequest {
+  string target_user_id = 1;
+  string reason = 2;
+  // Access-controlled object/message references, not raw identity material.
+  repeated string evidence_references = 3;
+  string idempotency_key = 4;
+}
+
+message SubmitReportResponse {
+  string case_id = 1;
+}
+
+enum ReviewDecision {
+  REVIEW_DECISION_UNSPECIFIED = 0;
+  REVIEW_DECISION_ALLOW = 1;
+  REVIEW_DECISION_REJECT = 2;
+  REVIEW_DECISION_ESCALATE = 3;
+}
+
+message ReviewRequest {
+  string case_id = 1;
+  ReviewDecision decision = 2;
+  string note = 3;
+  uint64 expected_version = 4;
+  string idempotency_key = 5;
+}
+
+message ReviewResponse {
+  string case_id = 1;
+  uint64 version = 2;
+}
